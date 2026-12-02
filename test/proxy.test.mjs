@@ -41,7 +41,11 @@ after(() => {
 test("injects the overlay into HTML and leaves other responses alone", async () => {
   assert.match(await (await fetch(`${base}/`)).text(), /<script src="\/__annotate\/client\.js" defer><\/script><\/body>/);
   assert.equal(await (await fetch(`${base}/data.json`)).text(), '{"ok":true}');
-  assert.equal((await fetch(`${base}/__annotate/client.js`)).status, 200);
+  const script = await fetch(`${base}/__annotate/client.js`);
+  assert.equal(script.status, 200);
+  // The colour maths comes first, so the overlay finds it when it runs.
+  const code = await script.text();
+  assert.ok(code.indexOf("__annotateColor =") < code.indexOf("window.__annotate = true"));
 });
 
 test("stores the notes it is sent and serves them back", async () => {

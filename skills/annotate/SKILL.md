@@ -44,7 +44,12 @@ change. You read the notes and do the work.
    - Write the note and **Save** (Ctrl+Enter). **Widen to the container**
      moves the note to the parent element when the click landed too deep.
    - **Page note** leaves a note about the whole page.
-   - Numbered pins mark the notes; **Notes** lists them across pages, and a
+   - While picking, the text contrast of the element shows under it.
+   - The strip at the edge (or Alt+I) opens the inspector: the element's
+     styles, the page's contrast (**Make contrast notes** notes every text
+     that fails WCAG AA), its palette (near-identical colours, a note to
+     unify them or to propose a palette) and the notes.
+   - Numbered pins mark the notes; **Notes** lists them across pages in the inspector, and a
      pin reopens its note to edit or delete. Esc cancels. **⇄** moves the bar
      to the other corner if it covers something.
    - **Send to Claude** tells you to start on the notes; saying so in the
@@ -72,6 +77,21 @@ change. You read the notes and do the work.
    it to the user and ask.
 5. A `viewport` narrower than about 700px means the note is about the mobile
    layout; a `theme` of `dark` means check dark mode.
+   A note may carry `contrast`: the text colour `fg` and background `bg` as
+   measured, the `ratio`, the `level` (`AAA`, `AA` or `fail`) and the ratio
+   AA `need`s. Notes with `"kind": "contrast"` were written by **Make
+   contrast notes**, not by the user: fix the colour where it is defined (the
+   design token, CSS variable or rule), not on the one element, so the other
+   elements the note says share those colours are fixed too. The suggested
+   colour is the nearest that passes; prefer an existing palette colour that
+   passes if there is one, and check the change does not break the contrast
+   elsewhere that colour is used (other backgrounds, dark mode).
+   Page notes with `"kind": "palette"` list near-identical `colors` (with
+   their uses and tokens): make them one, keeping the token's value if one
+   has a token, and replace the others where they are defined. A
+   `"palette-proposal"` asks for a new palette: write the proposal (each
+   current colour, its replacement, the tokens) and ask the user before
+   applying it, since it changes the whole site.
 6. Verify the way the project verifies (build, tests, a look at the page).
 7. Remove each note you resolved from `.annotations.json` and leave the ones
    still open, so the pins left on the page are the pending work. Report

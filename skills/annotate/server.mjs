@@ -18,6 +18,7 @@ if (!/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(upstream)) {
 const port = Number(args.port ?? 4400);
 const out = resolve(args.out ?? ".annotations.json");
 const client = new URL("./client.js", import.meta.url);
+const color = new URL("./color.js", import.meta.url);
 const MAX_BODY = 1_000_000;
 // "Send to Claude": wait.mjs holds a request open here until the button is pressed.
 const waiters = new Set();
@@ -58,7 +59,8 @@ createServer(async (req, res) => {
     }
     if (req.url === "/__annotate/client.js") {
       res.writeHead(200, { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-store" });
-      return res.end(await readFile(client));
+      // The colour maths travels in front of the overlay, as one script.
+      return res.end(Buffer.concat([await readFile(color), Buffer.from("\n"), await readFile(client)]));
     }
     if (req.url === "/__annotate/notes") {
       if (req.method === "POST") {
