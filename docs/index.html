@@ -81,7 +81,8 @@
   #theme-switch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   .hero { padding: 40px 0 24px; }
-  .hero h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .hero h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.32; margin: 0 0 16px; letter-spacing: -0.02em; }
+  /* The highlight covers the font's full height (about 1.3em): the title's line height leaves room for it, so it does not cover the line above. */
   mark { background: var(--mark); color: var(--ink); padding: 0 .15em; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .hero p { font-size: 19px; color: var(--muted); margin: 0 0 24px; max-width: 640px; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; }
