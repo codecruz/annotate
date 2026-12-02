@@ -249,6 +249,14 @@
         <h3 data-i18n="f6_t">English and Spanish</h3>
         <p data-i18n="f6_p">The layer follows your browser language. Write the notes in any language you like.</p>
       </div>
+      <div class="card feature">
+        <h3 data-i18n="f7_t">Contrast, measured</h3>
+        <p data-i18n="f7_p">Every element shows its WCAG contrast as you point at it. One click notes each text that fails AA, with the nearest colour that would pass.</p>
+      </div>
+      <div class="card feature">
+        <h3 data-i18n="f8_t">An inspector for your colours</h3>
+        <p data-i18n="f8_p">A side panel, like a debug toolbar: the element’s styles, the page’s contrast and its palette, with the tokens behind each colour and the near-identical ones to unify.</p>
+      </div>
     </div>
   </section>
 
@@ -292,7 +300,7 @@
 <footer>
   <div class="wrap">
     <span data-i18n="footer_license">MIT license · Made for Claude Code</span>
-    <span><a href="https://github.com/codecruz/annotate">github.com/codecruz/annotate</a></span>
+    <span><a href="https://github.com/codecruz/annotate/blob/main/CHANGELOG.md" data-i18n="footer_changelog">Changelog</a> · <a href="https://github.com/codecruz/annotate">github.com/codecruz/annotate</a></span>
   </div>
 </footer>
 
@@ -380,6 +388,10 @@
     f5_p: "Elige elementos con las flechas y Enter, amplía la selección a su contenedor y lee cada nota con un lector de pantalla.",
     f6_t: "Español e inglés",
     f6_p: "La capa sigue el idioma de tu navegador. Escribe las notas en el idioma que quieras.",
+    f7_t: "El contraste, medido",
+    f7_p: "Cada elemento muestra su contraste WCAG al pasar por encima. Con un clic se anota cada texto que no pasa AA, con el color más cercano que sí pasaría.",
+    f8_t: "Un inspector para tus colores",
+    f8_p: "Un panel lateral, como una barra de depuración: los estilos del elemento, el contraste de la página y su paleta, con el token de cada color y los casi iguales para unificar.",
     install_title: "Empieza",
     s1: "Instala el plugin. En Claude Code:",
     s1_note: "Después abre una sesión nueva o ejecuta <code>/reload-plugins</code>.",
@@ -393,7 +405,8 @@
     p2: "El proxy que abre Claude solo es accesible desde tu propio ordenador, en <code>localhost</code> (<code>127.0.0.1</code>), y solo reenvía a una web que también esté en <code>localhost</code>. <strong>No se puede apuntar a una web pública.</strong>",
     p3: "La capa no cambia los archivos de tu proyecto: se añade a las páginas al vuelo, solo mientras la sesión está abierta.",
     p4: "Sin cuentas, sin llamadas de red, sin analítica.",
-    footer_license: "Licencia MIT · Hecho para Claude Code"
+    footer_license: "Licencia MIT · Hecho para Claude Code",
+    footer_changelog: "Cambios",
   };
   var EN = {};
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
