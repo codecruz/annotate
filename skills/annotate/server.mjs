@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Annotation proxy: serves a local site through itself, injects the overlay
 // (client.js) into every HTML page and stores the notes in a JSON file.
-// usage: node server.mjs --proxy http://localhost:4321 [--port 4400] [--out .annotations.json] [--open]
+// usage: node server.mjs --proxy http://localhost:4321 [--port 4400] [--out .annotations.json] [--open] [--agent codex]
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { readFile, writeFile } from "node:fs/promises";
@@ -12,10 +12,11 @@ const args = Object.fromEntries(
 );
 const upstream = (args.proxy ?? "").replace(/\/$/, "");
 if (!/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(upstream)) {
-  console.error("usage: node server.mjs --proxy http://localhost:<port> [--port 4400] [--out .annotations.json] [--open]");
+  console.error("usage: node server.mjs --proxy http://localhost:<port> [--port 4400] [--out .annotations.json] [--open] [--agent codex]");
   process.exit(1);
 }
 const port = Number(args.port ?? 4400);
+const agent = args.agent === "codex" ? "Codex" : "Claude";
 const out = resolve(args.out ?? ".annotations.json");
 const client = new URL("./client.js", import.meta.url);
 const color = new URL("./color.js", import.meta.url);
@@ -100,7 +101,7 @@ createServer(async (req, res) => {
     if (location) outHeaders.location = location.replace(upstream, "");
     let payload = Buffer.from(await up.arrayBuffer());
     if (type.includes("text/html")) {
-      const tag = '<script src="/__annotate/client.js" defer></script>';
+      const tag = `<script src="/__annotate/client.js" data-agent="${agent}" defer></script>`;
       const html = payload.toString("utf8");
       payload = Buffer.from(html.includes("</body>") ? html.replace("</body>", `${tag}</body>`) : html + tag);
     }

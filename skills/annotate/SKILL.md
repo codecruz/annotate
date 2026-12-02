@@ -1,12 +1,17 @@
 ---
 name: annotate
-description: Use when the user wants to review a locally served site or app by pointing at parts of the page and leaving notes for Claude to act on ("anotar", "quiero marcar cosas", "revisa mis notas", "annotate the page", "apply my annotations"). Starts a local proxy that overlays an annotation layer on the running site and stores the notes in `.annotations.json`; later, reads that file and carries out each note.
+description: Use when the user wants to review a locally served site or app by pointing at parts of the page and leaving notes for the coding agent to act on ("anotar", "quiero marcar cosas", "revisa mis notas", "annotate the page", "apply my annotations"). Starts a local proxy that overlays an annotation layer on the running site and stores the notes in `.annotations.json`; later, reads that file and carries out each note.
 ---
 
 # Annotate
 
 The user marks elements on their locally running site and writes what to
 change. You read the notes and do the work.
+
+If the user asks to start, follow section 1. If they ask to apply notes,
+follow section 2. If they ask to stop, terminate the annotation proxy process
+you started for this project and leave the site server and notes file in place.
+The waiter exits when the proxy stops.
 
 ## 1. Open a session
 
@@ -21,6 +26,9 @@ change. You read the notes and do the work.
    `server.mjs` sits next to this file. It needs Node 20 or later and has no
    dependencies.
 
+   In Codex, add `--agent codex` to the proxy command so the overlay addresses
+   Codex.
+
    `--proxy` only accepts localhost. Pick another `--port` if 4400 is busy.
    `--open` opens the page in the user's default browser and brings it to
    the foreground; do not open it yourself as well.
@@ -31,7 +39,7 @@ change. You read the notes and do the work.
    node "<this skill's base directory>/wait.mjs" 4400
    ```
 
-   It ends when the user presses **Send to Claude** on the page. When it
+   It ends when the user presses **Send to Codex** or **Send to Claude** on the page. When it
    exits printing `apply`, that is the user telling you to start: carry out
    section 2 without asking. If it exits any other way (the session was
    closed), do nothing.
@@ -52,12 +60,14 @@ change. You read the notes and do the work.
    - Numbered pins mark the notes; **Notes** lists them across pages in the inspector, and a
      pin reopens its note to edit or delete. Esc cancels. **⇄** moves the bar
      to the other corner if it covers something.
-   - **Send to Claude** tells you to start on the notes; saying so in the
+   - **Send to Codex** or **Send to Claude** tells you to start on the notes; saying so in the
      chat works too.
    - Notes save on every change. The overlay shows in Spanish when the
      browser language is Spanish, in English otherwise.
-6. Stop there and wait for **Send to Claude** or for the user to say they
-   are done.
+6. In Codex, keep the turn active and poll the waiter in intervals of up to
+   60 seconds. Apply the notes when it prints `apply` or when the user asks
+   in chat. Stop waiting if the user asks to stop. In Claude Code, wait for
+   the background task notification or the user.
 
 ## 2. Carry out the notes
 

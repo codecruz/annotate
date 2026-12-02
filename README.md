@@ -15,7 +15,7 @@ Claude reads the file and does the work.
 In Claude Code:
 
 ```
-/plugin marketplace add codecruz/claude-plugins
+/plugin marketplace add codecruz/plugins
 /plugin install annotate@codecruz
 ```
 

@@ -39,13 +39,31 @@ after(() => {
 });
 
 test("injects the overlay into HTML and leaves other responses alone", async () => {
-  assert.match(await (await fetch(`${base}/`)).text(), /<script src="\/__annotate\/client\.js" defer><\/script><\/body>/);
+  assert.match(await (await fetch(`${base}/`)).text(), /<script src="\/__annotate\/client\.js" data-agent="Claude" defer><\/script><\/body>/);
   assert.equal(await (await fetch(`${base}/data.json`)).text(), '{"ok":true}');
   const script = await fetch(`${base}/__annotate/client.js`);
   assert.equal(script.status, 200);
   // The colour maths comes first, so the overlay finds it when it runs.
   const code = await script.text();
   assert.ok(code.indexOf("__annotateColor =") < code.indexOf("window.__annotate = true"));
+});
+
+test("identifies Codex in the injected overlay when requested", async () => {
+  const codexPort = PORT + 1;
+  const codexProxy = spawn("node", [
+    SERVER, "--proxy", `http://localhost:${upstream.address().port}`,
+    "--port", String(codexPort), "--out", out, "--agent", "codex",
+  ]);
+  try {
+    await new Promise((done, fail) => {
+      codexProxy.stdout.once("data", done);
+      codexProxy.once("exit", (code) => fail(new Error(`proxy exited with ${code}`)));
+    });
+    const html = await (await fetch(`http://localhost:${codexPort}/`)).text();
+    assert.match(html, /data-agent="Codex"/);
+  } finally {
+    codexProxy.kill();
+  }
 });
 
 test("stores the notes it is sent and serves them back", async () => {

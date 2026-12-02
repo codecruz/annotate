@@ -1,12 +1,13 @@
 // Overlay injected by server.mjs. Pick an element (mouse, touch or keyboard),
 // write a note; every change is saved through POST /__annotate/notes.
-// "Send to Claude" (POST /__annotate/send) tells a waiting assistant to start.
+// `Send to ${agent}` (POST /__annotate/send) tells a waiting assistant to start.
 // The inspector (a side panel) shows the element, the page's contrast, its
 // palette and the notes. color.js is served in front of this file.
 (() => {
   if (window.__annotate) return;
   window.__annotate = true;
 
+  const agent = document.currentScript?.dataset.agent === "Codex" ? "Codex" : "Claude";
   const es = navigator.language.startsWith("es");
   const T = es
     ? { annotate: "Anotar", pick: "Elige un elemento", pickHelp: "Clic en un elemento, o flechas y Enter. Esc cancela.", page: "Nota de página",
@@ -14,9 +15,9 @@
         del: "Borrar", cancel: "Cancelar", save: "Guardar", empty: "Sin notas. Pulsa «Anotar» y elige un elemento.", view: "Ver",
         go: "Ir a la página", move: "Mover la barra al otro lado", saved: "Nota guardada", deleted: "Nota borrada",
         failed: "No se pudo guardar. ¿Sigue abierta la sesión?", copy: "Copiar notas como texto", copied: "Notas copiadas: pégalas en tu asistente",
-        noCopy: "No se pudo copiar", send: "Enviar a Claude", sent: "Enviado: Claude empieza con las notas",
+        noCopy: "No se pudo copiar", send: `Enviar a ${agent}`, sent: `Enviado: ${agent} empieza con las notas`,
         noSend: "No se pudo enviar. ¿Sigue abierta la sesión?",
-        queued: "Claude está ocupado o no escucha. Si no empieza, pídeselo en el chat.", missing: "elemento no encontrado", dialog: "Nota para", shortcut: "Alt+A",
+        queued: `${agent} está ocupado o no escucha. Si no empieza, pídeselo en el chat.`, missing: "elemento no encontrado", dialog: "Nota para", shortcut: "Alt+A",
         contrast: "Contraste", on: "sobre", fails: "no pasa AA", needs: "AA pide", large: "texto grande",
         imageBg: "Contraste: fondo con imagen o degradado, revísalo a ojo",
         added: (n) => (n === 1 ? "1 nota de contraste nueva" : `${n} notas de contraste nuevas`),
@@ -42,7 +43,7 @@
         nearGroups: (n) => `${n} ${n === 1 ? "grupo casi igual" : "grupos casi iguales"}`,
         near: "Casi iguales", nearHint: "Tan parecidos que seguramente deberían ser uno.", unify: "Nota para unificar",
         used: "Colores usados", roleText: "texto", roleBg: "fondo", roleBorder: "borde",
-        propose: "Nota: proponer una paleta", proposeHint: "Pide a Claude una paleta coherente a partir de esta, aplicada a los tokens.",
+        propose: "Nota: proponer una paleta", proposeHint: `Pide a ${agent} una paleta coherente a partir de esta, aplicada a los tokens.`,
         uses: (n) => `${n} ${n === 1 ? "uso" : "usos"}`, unifyAdded: "Nota para unificar creada", proposeAdded: "Nota de paleta creada",
         already: "Ya hay una nota igual",
         unifyNote: (list) => `Colores casi iguales: ${list}. Seguramente deberían ser uno: unifícalos en un solo color, el del token si ya existe.`,
@@ -56,9 +57,9 @@
         del: "Delete", cancel: "Cancel", save: "Save", empty: "No notes yet. Press “Annotate” and pick an element.", view: "View",
         go: "Go to page", move: "Move the bar to the other side", saved: "Note saved", deleted: "Note deleted",
         failed: "Could not save. Is the session still open?", copy: "Copy notes as text", copied: "Notes copied: paste them into your assistant",
-        noCopy: "Could not copy", send: "Send to Claude", sent: "Sent: Claude is starting on the notes",
+        noCopy: "Could not copy", send: `Send to ${agent}`, sent: `Sent: ${agent} is starting on the notes`,
         noSend: "Could not send. Is the session still open?",
-        queued: "Claude is busy or not listening. If it does not start, ask it in the chat.", missing: "element not found", dialog: "Note for", shortcut: "Alt+A",
+        queued: `${agent} is busy or not listening. If it does not start, ask it in the chat.`, missing: "element not found", dialog: "Note for", shortcut: "Alt+A",
         contrast: "Contrast", on: "on", fails: "fails AA", needs: "AA needs", large: "large text",
         imageBg: "Contrast: image or gradient background, check it by eye",
         added: (n) => (n === 1 ? "1 new contrast note" : `${n} new contrast notes`),
@@ -84,7 +85,7 @@
         nearGroups: (n) => `${n} near-identical ${n === 1 ? "group" : "groups"}`,
         near: "Near-identical", nearHint: "So alike they are probably meant to be one.", unify: "Note to unify",
         used: "Colours in use", roleText: "text", roleBg: "background", roleBorder: "border",
-        propose: "Note: propose a palette", proposeHint: "Asks Claude for a coherent palette based on this one, applied to the tokens.",
+        propose: "Note: propose a palette", proposeHint: `Asks ${agent} for a coherent palette based on this one, applied to the tokens.`,
         uses: (n) => `${n} ${n === 1 ? "use" : "uses"}`, unifyAdded: "Note to unify made", proposeAdded: "Palette note made",
         already: "There is already a note like that",
         unifyNote: (list) => `Near-identical colours: ${list}. They are probably meant to be one: unify them into a single colour, the token's if there is one.`,
