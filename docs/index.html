@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>annotate</title>
-<meta name="description" content="Annotate your locally running site in the browser and let Claude Code carry out the notes.">
+<meta name="description" content="Annotate your locally running site in the browser and let Claude Code or Codex carry out the notes.">
 <meta property="og:title" content="annotate">
-<meta property="og:description" content="Annotate your locally running site in the browser and let Claude Code carry out the notes.">
+<meta property="og:description" content="Annotate your locally running site in the browser and let Claude Code or Codex carry out the notes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://codecruz.github.io/annotate/">
 <meta property="og:site_name" content="annotate">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://codecruz.github.io/annotate/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="annotate: click an element of your page, leave a note, Claude makes the change">
+<meta property="og:image:alt" content="annotate: click an element of your page, leave a note, your agent (Claude Code or Codex) makes the change">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://codecruz.github.io/annotate/assets/og-image.png">
 <meta name="color-scheme" content="light dark">
@@ -170,6 +170,22 @@
     border: 1px solid var(--border); background: var(--bg); color: var(--text);
   }
   .note-form button { font: inherit; cursor: pointer; }
+
+  /* Claude Code / Codex switch for the install steps. */
+  .agent-tabs {
+    display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 20px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  }
+  .agent-tabs button {
+    font: inherit; font-size: 15px; font-weight: 600; min-height: 38px; padding: 0 16px;
+    border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer;
+  }
+  .agent-tabs button:hover { color: var(--text); }
+  img.shot {
+    display: block; width: 100%; height: auto; margin-top: 12px;
+    border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 14px 30px -20px rgb(0 0 0 / .45);
+  }
+  .agent-tabs button[aria-pressed="true"] { background: var(--mark); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
 </style>
 </head>
 <body>
@@ -188,8 +204,8 @@
 
   <main id="main">
   <div class="hero">
-    <h1 data-i18n="hero_title">Point at your page, write the change, <mark>let Claude do it</mark></h1>
-    <p data-i18n="hero_text">annotate is a Claude Code plugin. It puts an annotation layer over the site you are running locally: click an element, leave a note, and Claude finds the code behind it and makes the change.</p>
+    <h1 data-i18n="hero_title">Point at your page, write the change, <mark>let your agent do it</mark></h1>
+    <p data-i18n="hero_text">annotate is a plugin for Claude Code and Codex. It puts an annotation layer over the site you are running locally: click an element, leave a note, and the agent finds the code behind it and makes the change.</p>
     <div class="cta">
       <a class="btn primary" href="#install" data-i18n="cta_install">Install it</a>
       <a class="btn" id="readme-link" href="https://github.com/codecruz/annotate#readme" data-i18n="cta_docs">Read the docs</a>
@@ -219,7 +235,7 @@
       <button class="btn primary" data-i18n="demo_save">Save</button>
     </form>
     <pre class="block" id="block" tabindex="0" aria-label=".annotations.json"></pre>
-    <div class="demo-foot" data-i18n="demo_foot">This is what Claude reads: <code>.annotations.json</code> in your project.</div>
+    <div class="demo-foot" data-i18n="demo_foot">This is what Claude or Codex reads: <code>.annotations.json</code> in your project.</div>
   </div>
   <p class="note" data-i18n="measures"><strong>What a note carries:</strong> the page, the element and its text, the window size and the colour theme. “Too big on mobile” arrives with its context.</p>
 
@@ -236,7 +252,7 @@
       </div>
       <div class="card feature">
         <h3 data-i18n="f3_t">Pins are your to-do list</h3>
-        <p data-i18n="f3_p">Claude removes each note it resolves. The pins left on the page are the work still open.</p>
+        <p data-i18n="f3_p">The agent removes each note it resolves. The pins left on the page are the work still open.</p>
       </div>
       <div class="card feature">
         <h3 data-i18n="f4_t">Notes across pages</h3>
@@ -263,7 +279,11 @@
 
   <section id="install">
     <h2 data-i18n="install_title">Get started</h2>
-    <ol class="steps">
+    <div class="agent-tabs" role="group" aria-label="Agent">
+      <button type="button" data-agent="claude" aria-pressed="true">Claude Code</button>
+      <button type="button" data-agent="codex" aria-pressed="false">Codex</button>
+    </div>
+    <ol class="steps" data-agent-steps="claude">
       <li>
         <p data-i18n="s1">Install the plugin. In Claude Code:</p>
         <pre class="cmd" tabindex="0">/plugin marketplace add codecruz/plugins
@@ -281,7 +301,29 @@
       <li>
         <p data-i18n="s4">Press <strong>Send to Claude</strong> on the page, or run the command. Claude makes each change and reports note by note.</p>
         <pre class="cmd">/annotate:apply</pre>
+        <img class="shot" data-shot="list" src="assets/shot-list.png" width="1200" height="720" loading="lazy" alt="The notes list in the inspector, three pins on the page and the toolbar with the Send to Claude button">
         <p class="note" data-i18n="s4_note">Close the session with <code>/annotate:stop</code>. Open notes are kept for next time.</p>
+      </li>
+    </ol>
+    <ol class="steps" data-agent-steps="codex" hidden>
+      <li>
+        <p data-i18n="c1">Install the plugin from the shared marketplace. In a terminal, with the Codex CLI:</p>
+        <pre class="cmd" tabindex="0">codex plugin marketplace add codecruz/plugins
+codex plugin add annotate@codecruz</pre>
+        <p class="note" data-i18n="c1_note">Then start a new Codex session.</p>
+      </li>
+      <li>
+        <p data-i18n="c2">Serve your project locally as you always do, and open a session:</p>
+        <pre class="cmd">$annotate:annotate</pre>
+        <p class="note" data-i18n="c2_note">Or just say it: “I want to annotate the site”.</p>
+      </li>
+      <li>
+        <p data-i18n="c3">Open the address Codex gives you. Press <strong>Annotate</strong>, click an element, write the note and save. Repeat on any page.</p>
+      </li>
+      <li>
+        <p data-i18n="c4">Press <strong>Send to Codex</strong> on the page, or tell Codex you are done. Codex makes each change and reports note by note.</p>
+        <img class="shot" data-shot="list-codex" src="assets/shot-list-codex.png" width="1200" height="720" loading="lazy" alt="The notes list in the inspector, three pins on the page and the toolbar with the Send to Codex button">
+        <p class="note" data-i18n="c4_note">Codex keeps the turn open while it waits for the button. Ask it to stop the session when you finish: open notes are kept for next time.</p>
       </li>
     </ol>
   </section>
@@ -290,7 +332,7 @@
     <h2 data-i18n="privacy_title">Privacy</h2>
     <ul class="plain">
       <li data-i18n="p1">Everything stays on your computer. The notes live in <code>.annotations.json</code>, inside your project.</li>
-      <li data-i18n="p2">The proxy that Claude starts is only reachable from your own computer, at <code>localhost</code> (<code>127.0.0.1</code>), and only forwards to a site that is also on <code>localhost</code>. <strong>It cannot be pointed at a public site.</strong></li>
+      <li data-i18n="p2">The proxy that the agent starts is only reachable from your own computer, at <code>localhost</code> (<code>127.0.0.1</code>), and only forwards to a site that is also on <code>localhost</code>. <strong>It cannot be pointed at a public site.</strong></li>
       <li data-i18n="p3">Your project files are not changed by the layer: it is added to the pages on the fly, only while the session is open.</li>
       <li data-i18n="p4">No accounts, no network calls, no analytics.</li>
     </ul>
@@ -300,7 +342,7 @@
 
 <footer>
   <div class="wrap">
-    <span data-i18n="footer_license">MIT license · Made for Claude Code</span>
+    <span data-i18n="footer_license">MIT license · Made for Claude Code and Codex</span>
     <span><a href="https://github.com/codecruz/annotate/blob/main/CHANGELOG.md" data-i18n="footer_changelog">Changelog</a> · <a href="https://github.com/codecruz/annotate">github.com/codecruz/annotate</a></span>
   </div>
 </footer>
@@ -368,13 +410,13 @@
     demo_label: "Nota para",
     nav_install: "Instalar",
     nav_privacy: "Privacidad",
-    hero_title: "Señala en tu página, escribe el cambio y <mark>deja que Claude lo haga</mark>",
-    hero_text: "annotate es un plugin de Claude Code. Pone una capa de anotación sobre la web que tienes en local: haz clic en un elemento, deja una nota y Claude encuentra el código que hay detrás y hace el cambio.",
+    hero_title: "Señala en tu página, escribe el cambio y <mark>deja que tu agente lo haga</mark>",
+    hero_text: "annotate es un plugin para Claude Code y Codex. Pone una capa de anotación sobre la web que tienes en local: haz clic en un elemento, deja una nota y el agente encuentra el código que hay detrás y hace el cambio.",
     cta_install: "Instálalo",
     cta_docs: "Lee la documentación",
     demo_head: "Pruébalo: haz clic en cualquier parte de esta página de ejemplo y deja una nota.",
     demo_save: "Guardar",
-    demo_foot: "Esto es lo que lee Claude: <code>.annotations.json</code> en tu proyecto.",
+    demo_foot: "Esto es lo que leen Claude o Codex: <code>.annotations.json</code> en tu proyecto.",
     measures: "<strong>Qué lleva cada nota:</strong> la página, el elemento y su texto, el tamaño de la ventana y el tema de color. «Demasiado grande en móvil» llega con su contexto.",
     features_title: "Por qué annotate",
     f1_t: "Señala en vez de describir",
@@ -382,7 +424,7 @@
     f2_t: "Funciona con lo que ya usas",
     f2_p: "Cualquier web servida en localhost: un build estático, Astro, Next.js, Django, lo que sea. Solo hace falta Node 20 y tu proyecto no se modifica.",
     f3_t: "Los pines son tu lista de tareas",
-    f3_p: "Claude borra cada nota que resuelve. Los pines que quedan en la página son el trabajo pendiente.",
+    f3_p: "El agente borra cada nota que resuelve. Los pines que quedan en la página son el trabajo pendiente.",
     f4_t: "Notas en varias páginas",
     f4_p: "Anota toda la web de una pasada. La lista de notas te lleva de vuelta a cada una.",
     f5_t: "Ratón, táctil o teclado",
@@ -401,12 +443,19 @@
     s3: "Abre la dirección que te da Claude. Pulsa <strong>Anotar</strong>, haz clic en un elemento, escribe la nota y guarda. Repite en cualquier página.",
     s4: "Pulsa <strong>Enviar a Claude</strong> en la página, o ejecuta el comando. Claude hace cada cambio y te informa nota por nota.",
     s4_note: "Cierra la sesión con <code>/annotate:stop</code>. Las notas abiertas se guardan para la próxima vez.",
+    c1: "Instala el plugin desde el catálogo compartido. En una terminal, con la CLI de Codex:",
+    c1_note: "Después abre una sesión nueva de Codex.",
+    c2: "Sirve tu proyecto en local como siempre y abre una sesión:",
+    c2_note: "O dilo sin más: «Quiero anotar la web».",
+    c3: "Abre la dirección que te da Codex. Pulsa <strong>Anotar</strong>, haz clic en un elemento, escribe la nota y guarda. Repite en cualquier página.",
+    c4: "Pulsa <strong>Enviar a Codex</strong> en la página, o dile a Codex que has terminado. Codex hace cada cambio y te informa nota por nota.",
+    c4_note: "Codex mantiene el turno abierto mientras espera al botón. Pídele que cierre la sesión al terminar: las notas abiertas se guardan para la próxima vez.",
     privacy_title: "Privacidad",
     p1: "Todo se queda en tu ordenador. Las notas viven en <code>.annotations.json</code>, dentro de tu proyecto.",
-    p2: "El proxy que abre Claude solo es accesible desde tu propio ordenador, en <code>localhost</code> (<code>127.0.0.1</code>), y solo reenvía a una web que también esté en <code>localhost</code>. <strong>No se puede apuntar a una web pública.</strong>",
+    p2: "El proxy que abre el agente solo es accesible desde tu propio ordenador, en <code>localhost</code> (<code>127.0.0.1</code>), y solo reenvía a una web que también esté en <code>localhost</code>. <strong>No se puede apuntar a una web pública.</strong>",
     p3: "La capa no cambia los archivos de tu proyecto: se añade a las páginas al vuelo, solo mientras la sesión está abierta.",
     p4: "Sin cuentas, sin llamadas de red, sin analítica.",
-    footer_license: "Licencia MIT · Hecho para Claude Code",
+    footer_license: "Licencia MIT · Hecho para Claude Code y Codex",
     footer_changelog: "Cambios",
   };
   var EN = {};
@@ -426,6 +475,14 @@
     document.getElementById("readme-link").href = lang === "es"
       ? "https://github.com/codecruz/annotate/blob/main/README.es.md"
       : "https://github.com/codecruz/annotate#readme";
+    // Screenshots of the overlay in the page language.
+    Array.prototype.forEach.call(document.querySelectorAll("img[data-shot]"), function (img) {
+      var agent = /codex/.test(img.dataset.shot) ? "Codex" : "Claude";
+      img.src = "assets/shot-" + img.dataset.shot + (lang === "es" ? "-es" : "") + ".png";
+      img.alt = lang === "es"
+        ? "La lista de notas en el inspector, tres pines en la página y la barra con el botón Enviar a " + agent
+        : "The notes list in the inspector, three pins on the page and the toolbar with the Send to " + agent + " button";
+    });
     try { localStorage.setItem("annotate-lang", lang); } catch (e) {}
     paintTheme();
   }
@@ -447,6 +504,23 @@
     paintTheme();
   });
   paintTheme();
+
+  // Install steps for Claude Code or Codex; the choice is remembered.
+  var agentButtons = Array.prototype.slice.call(document.querySelectorAll("[data-agent]"));
+  function setAgent(agent) {
+    agentButtons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.agent === agent ? "true" : "false"); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-agent-steps]"), function (ol) {
+      ol.hidden = ol.dataset.agentSteps !== agent;
+    });
+    try { localStorage.setItem("annotate-agent", agent); } catch (e) {}
+  }
+  agentButtons.forEach(function (b) {
+    b.addEventListener("click", function () { setAgent(b.dataset.agent); });
+  });
+  var savedAgent = null;
+  try { savedAgent = localStorage.getItem("annotate-agent"); } catch (e) {}
+  if (savedAgent === "codex") setAgent("codex");
+
   var saved = null;
   try { saved = localStorage.getItem("annotate-lang"); } catch (e) {}
   var initial = saved || (/^es\b/i.test(navigator.language || "") ? "es" : "en");
